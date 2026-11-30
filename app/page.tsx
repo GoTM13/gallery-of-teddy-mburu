@@ -6,11 +6,7 @@ export default async function Home() {
   const prints = await getPrints();
   return (
     <main>
-      <section className="max-w-6xl mx-auto px-5 pt-10">
-        <HeroCarousel prints={prints} />
-      </section>
-
-      <section className="max-w-6xl mx-auto px-5 pt-10 pb-12 text-center">
+      <section className="max-w-6xl mx-auto px-5 pt-14 pb-10 text-center">
         <h1 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
           Work made to live on <span className="text-clay">your wall</span>, not just your screen.
         </h1>
@@ -23,6 +19,10 @@ export default async function Home() {
             Explore the collection
           </a>
         </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-5 pb-12">
+        <HeroCarousel prints={prints} />
       </section>
 
       <section id="collection" className="max-w-6xl mx-auto px-5 pb-16">
