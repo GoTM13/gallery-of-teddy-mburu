@@ -139,7 +139,7 @@ export default function HeroCarousel({ prints }: { prints: Print[] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-block text-xl md:text-3xl font-semibold tracking-tight text-cream [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]"
+            className="inline-block text-xl md:text-3xl font-semibold tracking-tight text-ink/90 [text-shadow:0_1px_16px_rgba(247,241,227,0.55)]"
           >
             {p.title}
           </motion.span>
