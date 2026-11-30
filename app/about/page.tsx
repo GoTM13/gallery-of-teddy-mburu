@@ -62,6 +62,14 @@ export default function About() {
           <p className="mt-2 text-soft">Yes — every piece ships framed in your choice of black wood or maple, ready to hang.</p>
         </details>
         <details className="border border-ink/10 rounded-xl bg-white p-4">
+          <summary className="font-medium cursor-pointer">How long does delivery take?</summary>
+          <p className="mt-2 text-soft">
+            Within Nairobi, pieces are hand-delivered — usually within a few days of confirming your
+            order. Elsewhere in Kenya, courier delivery typically takes 2–4 days. International
+            deliveries usually arrive within 1–2 weeks, carefully packed.
+          </p>
+        </details>
+        <details className="border border-ink/10 rounded-xl bg-white p-4">
           <summary className="font-medium cursor-pointer">What happens after I enquire?</summary>
           <p className="mt-2 text-soft">After you enquire, we'll reach out to confirm details and plan on delivery.</p>
         </details>
