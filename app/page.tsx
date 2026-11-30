@@ -6,21 +6,22 @@ export default async function Home() {
   const prints = await getPrints();
   return (
     <main>
-      <section className="max-w-6xl mx-auto px-5 pt-16 pb-12">
-        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05]">
+      <section className="max-w-6xl mx-auto px-5 pt-10">
+        <HeroCarousel prints={prints} />
+      </section>
+
+      <section className="max-w-6xl mx-auto px-5 pt-10 pb-12 text-center">
+        <h1 className="text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1]">
           Work made to live on <span className="text-clay">your wall</span>, not just your screen.
         </h1>
-        <p className="mt-5 max-w-xl leading-relaxed text-soft">
+        <p className="mt-4 mx-auto max-w-xl leading-relaxed text-soft">
           Explore the collection, preview any work framed, and send an enquiry. Every acquisition
           begins with a conversation.
         </p>
-        <div className="mt-7 flex gap-3">
+        <div className="mt-6 flex gap-3 justify-center">
           <a href="#collection" className="px-5 py-2.5 rounded-full text-sm font-medium bg-ink text-cream">
             Explore the collection
           </a>
-        </div>
-        <div className="mt-9">
-          <HeroCarousel prints={prints} />
         </div>
       </section>
 
