@@ -5,13 +5,17 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Print, fmtKES } from "@/lib/prints";
 
-const THEMES = ["All", "Urban", "Landscape", "Abstract", "Wildlife", "Botanical"];
+// Preferred display order for known themes; any new theme from the sheet
+// is appended automatically — no code change needed.
+const THEME_ORDER = ["Urban", "Landscape", "Seascape", "Abstract", "Wildlife", "Botanical"];
 
 export default function Gallery({ prints }: { prints: Print[] }) {
   const [theme, setTheme] = useState("All");
   const themes = useMemo(() => {
     const present = new Set(prints.map((p) => p.theme));
-    return THEMES.filter((t) => t === "All" || present.has(t));
+    const ordered = THEME_ORDER.filter((t) => present.has(t));
+    const extras = [...present].filter((t) => !THEME_ORDER.includes(t)).sort();
+    return ["All", ...ordered, ...extras];
   }, [prints]);
   const filtered = theme === "All" ? prints : prints.filter((p) => p.theme === theme);
 
@@ -43,7 +47,7 @@ export default function Gallery({ prints }: { prints: Print[] }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
+                transition={{ duration: 0.4, delay: Math.min(i * 0.05, 0.4) }}
               >
                 <Link href={`/print/${p.id}`} className="group w-full mb-5 break-inside-avoid block">
                   <div className="relative rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow bg-white outline outline-1 outline-ink/10">
