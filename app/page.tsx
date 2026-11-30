@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Gallery from "@/components/Gallery";
+import HeroCarousel from "@/components/HeroCarousel";
 import { getPrints } from "@/lib/prints";
 
 export default async function Home() {
@@ -18,6 +18,9 @@ export default async function Home() {
           <a href="#collection" className="px-5 py-2.5 rounded-full text-sm font-medium bg-ink text-cream">
             Explore the collection
           </a>
+        </div>
+        <div className="mt-9">
+          <HeroCarousel prints={prints} />
         </div>
       </section>
 
