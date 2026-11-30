@@ -14,7 +14,7 @@ export default function Gallery({ prints }: { prints: Print[] }) {
   const themes = useMemo(() => {
     const present = new Set(prints.map((p) => p.theme));
     const ordered = THEME_ORDER.filter((t) => present.has(t));
-    const extras = [...present].filter((t) => !THEME_ORDER.includes(t)).sort();
+    const extras = Array.from(present).filter((t) => !THEME_ORDER.includes(t)).sort();
     return ["All", ...ordered, ...extras];
   }, [prints]);
   const filtered = theme === "All" ? prints : prints.filter((p) => p.theme === theme);
